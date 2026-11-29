@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Maison — админка меню</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script>try{var t=localStorage.getItem('maison-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<!-- Не настроен Supabase -->
+<section class="center-view" id="setupView" hidden>
+  <div class="panel">
+    <h1>Подключите Supabase</h1>
+    <p>Откройте <code>js/config.js</code> и вставьте <b>SUPABASE_URL</b> и <b>SUPABASE_ANON_KEY</b> из Project Settings → API. Затем обновите страницу.</p>
+  </div>
+</section>
+
+<!-- Вход -->
+<section class="center-view" id="loginView" hidden>
+  <form class="panel" id="loginForm" autocomplete="on">
+    <h1>☕ Maison</h1>
+    <p>Вход в админку меню</p>
+    <label>Email
+      <input type="email" id="loginEmail" required autocomplete="username">
+    </label>
+    <label>Пароль
+      <input type="password" id="loginPass" required autocomplete="current-password">
+    </label>
+    <p class="form-error" id="loginError" role="alert" hidden></p>
+    <button class="btn primary" type="submit" id="loginBtn">Войти</button>
+  </form>
+</section>
+
+<!-- Основной интерфейс -->
+<div id="appView" hidden>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="logo" href="index.html">☕ Maison <small>админка</small></a>
+      <div class="bar-actions">
+        <span class="who" id="whoEmail"></span>
+        <a class="btn ghost" href="index.html" target="_blank" rel="noopener">Сайт</a>
+        <button class="btn ghost" id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="view-tabs" aria-label="Разделы">
+      <button class="vtab active" type="button" data-view="menu">Меню</button>
+      <button class="vtab" type="button" data-view="orders">Заказы <span class="tab-badge" id="ordersBadge" hidden>0</span></button>
+    </nav>
+
+    <div id="menuPanel">
+    <div class="summary" id="summary" aria-live="polite"></div>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Поиск по названию" aria-label="Поиск по названию">
+      <select id="filterCat" aria-label="Категория">
+        <option value="">Все категории</option>
+        <option value="coffee">Кофе</option>
+        <option value="drinks">Напитки</option>
+        <option value="breakfast">Завтраки</option>
+        <option value="desserts">Десерты</option>
+        <option value="mains">Основные блюда</option>
+      </select>
+      <select id="filterStatus" aria-label="Статус">
+        <option value="">Все статусы</option>
+        <option value="active">В продаже</option>
+        <option value="stop">Стоп-лист</option>
+        <option value="soon">Скоро в продаже</option>
+        <option value="hidden">Скрыто</option>
+      </select>
+      <button class="btn primary" id="addBtn" type="button">+ Добавить блюдо</button>
+    </div>
+
+    <div class="list" id="list"></div>
+    </div>
+
+    <div id="ordersPanel" hidden>
+      <div class="orders-bar">
+        <select id="orderFilter" aria-label="Фильтр заказов">
+          <option value="active">Активные</option>
+          <option value="new">Новые</option>
+          <option value="cooking">Готовятся</option>
+          <option value="ready">Готовы</option>
+          <option value="done">Выданные</option>
+          <option value="cancelled">Отменённые</option>
+          <option value="">Все</option>
+        </select>
+        <button class="btn ghost" id="ordersRefresh" type="button">Обновить</button>
+      </div>
+      <div class="orders" id="orders"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Окно редактирования -->
+<dialog id="editDialog" aria-labelledby="editTitle">
+  <form id="editForm" class="edit-form">
+    <div class="dlg-head">
+      <h2 id="editTitle">Блюдо</h2>
+      <button class="icon-btn" type="button" id="editClose" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="photo-block">
+      <div class="photo-preview" id="photoPreview" role="img" aria-label="Превью"></div>
+      <div class="photo-actions">
+        <label class="btn ghost file-btn">Загрузить фото
+          <input type="file" id="photoFile" accept="image/*" hidden>
+        </label>
+        <button class="btn ghost" type="button" id="photoRemove">Убрать фото</button>
+        <small>Без фото показывается эмодзи на градиенте. Фото автоматически сжимается.</small>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <label class="span2">Название
+        <input type="text" id="fName" required maxlength="80">
+      </label>
+      <label>Категория
+        <select id="fCat" required>
+          <option value="coffee">Кофе</option>
+          <option value="drinks">Напитки</option>
+          <option value="breakfast">Завтраки</option>
+          <option value="desserts">Десерты</option>
+          <option value="mains">Основные блюда</option>
+        </select>
+      </label>
+      <label>Цена, ₽
+        <input type="number" id="fPrice" min="0" step="1" required>
+      </label>
+      <label>Статус
+        <select id="fStatus">
+          <option value="active">В продаже</option>
+          <option value="stop">Стоп-лист (временно нет)</option>
+          <option value="soon">Пока не в продаже (скоро)</option>
+          <option value="hidden">Скрыто с сайта</option>
+        </select>
+      </label>
+      <label>Скидка, %
+        <input type="number" id="fDiscount" min="0" max="90" step="1" value="0">
+      </label>
+      <label class="span2">Краткое описание (1 строка)
+        <input type="text" id="fShort" maxlength="90">
+      </label>
+      <label class="span2">Подробная информация (в окне блюда)
+        <textarea id="fInfo" rows="4"></textarea>
+      </label>
+      <label>Эмодзи
+        <input type="text" id="fEmoji" maxlength="8">
+      </label>
+      <label>Порядок (меньше — выше)
+        <input type="number" id="fSort" step="1">
+      </label>
+      <label>Цвет градиента 1
+        <input type="color" id="fG1">
+      </label>
+      <label>Цвет градиента 2
+        <input type="color" id="fG2">
+      </label>
+    </div>
+
+    <p class="form-error" id="editError" role="alert" hidden></p>
+    <div class="dlg-foot">
+      <button class="btn ghost" type="button" id="editCancel">Отмена</button>
+      <button class="btn primary" type="submit" id="editSave">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
