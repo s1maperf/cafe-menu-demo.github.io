@@ -1,0 +1,7 @@
+# Эти файлы не должны становиться публичными страницами сайта
+wrangler.jsonc
+.assetsignore
+sql
+node_modules
+.git
+.gitignore

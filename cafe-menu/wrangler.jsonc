@@ -1,0 +1,10 @@
+{
+  // Имя должно совпадать с именем вашего Worker (это первая часть адреса *.workers.dev)
+  "name": "cafe-maison",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./",
+    // Для несуществующих адресов отдаём ближайший 404.html со статусом 404
+    "not_found_handling": "404-page"
+  }
+}
