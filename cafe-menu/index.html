@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maison — кофейня и кухня</title>
+  <meta name="description" content="Меню кафе Maison: кофе, напитки, завтраки, десерты и основные блюда.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{var t=localStorage.getItem('maison-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="logo" aria-label="Maison — на главную">☕ Maison</a>
+    <nav class="nav-links" aria-label="Категории">
+      <a href="#menu" data-filter-link="coffee">Кофе</a>
+      <a href="#menu" data-filter-link="drinks">Напитки</a>
+      <a href="#menu" data-filter-link="breakfast">Завтраки</a>
+      <a href="#menu" data-filter-link="desserts">Десерты</a>
+      <a href="#menu" data-filter-link="mains">Основные</a>
+      <a href="#about">О нас</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+        <path class="icon-moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <span class="eyebrow reveal">Specialty coffee & kitchen</span>
+      <h1 class="reveal">Вкус, к которому <span class="grad">возвращаются</span></h1>
+      <p class="reveal">Свежеобжаренный кофе, домашняя выпечка и блюда на каждый день — в самом уютном уголке города.</p>
+      <a href="#menu" class="btn reveal">Смотреть меню</a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="scene" id="scene">
+        <div class="tilt" id="tilt">
+          <div class="cube">
+            <div class="face f-front">☕</div>
+            <div class="face f-back">🥐</div>
+            <div class="face f-right">🍰</div>
+            <div class="face f-left">🍵</div>
+            <div class="face f-top">🍓</div>
+            <div class="face f-bottom">🥑</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <h2 class="section-title reveal">Меню</h2>
+    <div class="filters reveal" role="group" aria-label="Фильтр по категориям">
+      <button class="pill active" data-filter="all">Все</button>
+      <button class="pill" data-filter="coffee">Кофе</button>
+      <button class="pill" data-filter="drinks">Напитки</button>
+      <button class="pill" data-filter="breakfast">Завтраки</button>
+      <button class="pill" data-filter="desserts">Десерты</button>
+      <button class="pill" data-filter="mains">Основные блюда</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card reveal" data-cat="coffee" data-info="Объём 30 мл · 100% арабика. Классический ристретто-шот с бархатной крема и нотами карамели и тёмного шоколада." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#3b2314;--g2:#8a5a3c" role="img" aria-label="Эспрессо">☕</div><div class="body"><h3>Эспрессо</h3><p>Насыщенный, с карамельной сладостью</p><span class="price">150 ₽</span></div></article>
+      <article class="card reveal" data-cat="coffee" data-info="Объём 180 мл · двойной эспрессо. Больше кофе и меньше молока, чем в капучино: плотный вкус и шелковистая текстура." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#5a3a24;--g2:#c9a07a" role="img" aria-label="Флэт-уайт">🥛</div><div class="body"><h3>Флэт-уайт</h3><p>Двойной эспрессо и бархатное молоко</p><span class="price">260 ₽</span></div></article>
+      <article class="card reveal" data-cat="coffee" data-info="Объём 200 мл · эспрессо, молоко. Идеальный баланс кофе и воздушной молочной пены, сверху — немного какао." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#6b4226;--g2:#e0b88f" role="img" aria-label="Капучино">☕</div><div class="body"><h3>Капучино</h3><p>Классика с плотной молочной пенкой</p><span class="price">240 ₽</span></div></article>
+      <article class="card reveal" data-cat="coffee" data-info="Объём 300 мл · эспрессо, молоко, лавандовый сироп, мёд. Мягкий цветочный вкус, который особенно хорош по утрам." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#5b4b8a;--g2:#b9a6e6" role="img" aria-label="Латте с лавандой">💜</div><div class="body"><h3>Латте с лавандой</h3><p>Нежный цветочный аромат и мёд</p><span class="price">320 ₽</span></div></article>
+      <article class="card reveal" data-cat="coffee" data-info="Объём 300 мл · эспрессо, сливки, ванильный сироп. Сладкий, нежный и очень сливочный кофе." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#8a6a3a;--g2:#f0d9a8" role="img" aria-label="Раф ванильный">🍦</div><div class="body"><h3>Раф ванильный</h3><p>Сливки, ваниль и эспрессо</p><span class="price">310 ₽</span></div></article>
+
+      <article class="card reveal" data-cat="drinks" data-info="Объём 300 мл · церемониальная матча, овсяное молоко. Яркий травяной вкус без горечи. Можно заказать холодным." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#2f6b3a;--g2:#8fd18a" role="img" aria-label="Матча-латте">🍵</div><div class="body"><h3>Матча-латте</h3><p>Церемониальная матча на овсяном молоке</p><span class="price">340 ₽</span></div></article>
+      <article class="card reveal" data-cat="drinks" data-info="Объём 400 мл · юдзу, лимон, мята, содовая. Свежий цитрусовый лимонад с лёгкой кислинкой, подаётся со льдом." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#c9a400;--g2:#f7e26b" role="img" aria-label="Лимонад Юдзу">🍋</div><div class="body"><h3>Лимонад «Юдзу»</h3><p>Освежающий цитрус с мятой и содовой</p><span class="price">290 ₽</span></div></article>
+      <article class="card reveal" data-cat="drinks" data-info="Объём 400 мл · чёрный чай, персиковое пюре, лёд. Освежающий и не слишком сладкий, идеален в жару." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#d9622b;--g2:#ffb38a" role="img" aria-label="Айс-ти с персиком">🍑</div><div class="body"><h3>Айс-ти с персиком</h3><p>Чёрный чай, сочный персик и лёд</p><span class="price">270 ₽</span></div></article>
+      <article class="card reveal" data-cat="drinks" data-info="Объём 250 мл · бельгийский шоколад, молоко. Густой и насыщенный напиток, подаётся с маршмеллоу." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#4a2a1a;--g2:#9c5f3b" role="img" aria-label="Какао">🍫</div><div class="body"><h3>Какао</h3><p>Густое, из бельгийского шоколада</p><span class="price">250 ₽</span></div></article>
+
+      <article class="card reveal" data-cat="breakfast" data-info="Вес 220 г · творог, сметана, ягодный соус. Три тёплых сырника с лесными ягодами и мятой." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#b5543a;--g2:#f2a38a" role="img" aria-label="Сырники с ягодным соусом">🍓</div><div class="body"><h3>Сырники с ягодным соусом</h3><p>Нежные, со сметаной и свежими ягодами</p><span class="price">380 ₽</span></div></article>
+      <article class="card reveal" data-cat="breakfast" data-info="Вес 250 г · цельнозерновой хлеб, авокадо, яйцо пашот, хлопья чили. Сытный и лёгкий завтрак." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#3d7a3a;--g2:#b6e07a" role="img" aria-label="Авокадо-тост">🥑</div><div class="body"><h3>Авокадо-тост</h3><p>Цельнозерновой хлеб, пашот и чили</p><span class="price">420 ₽</span></div></article>
+      <article class="card reveal" data-cat="breakfast" data-info="Вес 300 г · овсяные хлопья, банан, карамель, грецкие орехи. Тёплая каша на молоке или растительной основе." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#a8782e;--g2:#f0cf7a" role="img" aria-label="Овсяная каша с бананом">🍌</div><div class="body"><h3>Овсяная каша с бананом</h3><p>Карамелизированный банан и орехи</p><span class="price">320 ₽</span></div></article>
+
+      <article class="card reveal" data-cat="desserts" data-info="Вес 150 г · маскарпоне, савоярди, эспрессо, какао. Готовится каждое утро по классическому рецепту." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#5a3a24;--g2:#d8b999" role="img" aria-label="Тирамису">🍰</div><div class="body"><h3>Тирамису</h3><p>Маскарпоне, савоярди и эспрессо</p><span class="price">360 ₽</span></div></article>
+      <article class="card reveal" data-cat="desserts" data-info="Вес 160 г · сливочный сыр, песочная основа. Плотный классический чизкейк, подаётся с ягодным соусом." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#b58a5a;--g2:#f7e3c4" role="img" aria-label="Чизкейк Нью-Йорк">🧀</div><div class="body"><h3>Чизкейк «Нью-Йорк»</h3><p>Плотный, сливочный, на песочной основе</p><span class="price">350 ₽</span></div></article>
+      <article class="card reveal" data-cat="desserts" data-info="Вес 110 г · слоёное тесто, миндальный франжипан, лепестки миндаля. Выпекается свежим каждое утро." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#b8741f;--g2:#f5c26b" role="img" aria-label="Круассан миндальный">🥐</div><div class="body"><h3>Круассан миндальный</h3><p>Хрустящий, с франжипаном</p><span class="price">230 ₽</span></div></article>
+
+      <article class="card reveal" data-cat="mains" data-info="Вес 320 г · спагетти, гуанчале, желток, пекорино романо. Без сливок — по-настоящему римская карбонара." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#b8941f;--g2:#f7e08a" role="img" aria-label="Паста карбонара">🍝</div><div class="body"><h3>Паста карбонара</h3><p>Гуанчале, желток и пекорино</p><span class="price">540 ₽</span></div></article>
+      <article class="card reveal" data-cat="mains" data-info="Вес 380 г · лосось, рис, эдамаме, авокадо, огурец, соус понзу. Свежий и сбалансированный боул." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#c4553a;--g2:#ffa58a" role="img" aria-label="Боул с лососем">🍣</div><div class="body"><h3>Боул с лососем</h3><p>Рис, эдамаме, авокадо и соус понзу</p><span class="price">680 ₽</span></div></article>
+      <article class="card reveal" data-cat="mains" data-info="Вес 280 г · чиабатта, запечённая индейка, песто, руккола, сыр. Подаётся тёплым с картофелем." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#8a5a2a;--g2:#e6b87a" role="img" aria-label="Сэндвич с индейкой">🥪</div><div class="body"><h3>Сэндвич с индейкой</h3><p>Чиабатта, индейка, песто и руккола</p><span class="price">490 ₽</span></div></article>
+      <article class="card reveal" data-cat="mains" data-info="Объём 350 мл · креветки, грибы, кокосовое молоко, лемонграсс, чили. Острый и ароматный суп." tabindex="0" role="button" aria-haspopup="dialog"><div class="thumb" style="--g1:#b32a1a;--g2:#ff8a5a" role="img" aria-label="Том-ям">🍲</div><div class="body"><h3>Том-ям</h3><p>Острый суп с креветками и кокосом</p><span class="price">590 ₽</span></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2 class="section-title reveal">О нас</h2>
+    <p class="about-text reveal">Maison — это место, где каждая чашка готовится с вниманием к деталям. Мы работаем с локальными обжарщиками, печём десерты каждое утро и верим, что хороший день начинается с хорошего вкуса.</p>
+    <div class="stats">
+      <div class="stat reveal"><strong data-count="8">0</strong><span>лет на рынке</span></div>
+      <div class="stat reveal"><strong id="statItems" data-count="18">0</strong><span>позиций в меню</span></div>
+      <div class="stat reveal"><strong data-count="12000">0</strong><span>довольных гостей</span></div>
+      <div class="stat reveal"><strong data-count="4">0</strong><span>сорта зерна</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p>© 2026 Maison. Все права защищены.</p>
+    <div class="socials">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4z"/><path d="m8 13 13-9"/></svg></a>
+      <a href="#" aria-label="Email"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-thumb" id="modalThumb" role="img" aria-label="Изображение блюда"></div>
+    <div class="modal-body">
+      <span class="modal-cat" id="modalCat"></span>
+      <span class="modal-status" id="modalStatus" hidden></span>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-short" id="modalShort"></p>
+      <p class="modal-info" id="modalInfo"></p>
+      <div class="modal-footer">
+        <div class="modal-pricebox">
+          <span class="modal-old" id="modalOld" hidden></span>
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-sale" id="modalSale" hidden></span>
+        </div>
+        <button class="btn modal-ok" id="modalOk">Отлично</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" aria-label="Наверх">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+</button>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
